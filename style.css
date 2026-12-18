@@ -219,7 +219,7 @@
     white-space: nowrap; transition: background-color 0.15s, color 0.15s, border-color 0.15s;
   }
   .jump-nav a:hover, .jump-nav a:focus-visible { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); outline: none; }
-
+  
   .sec-title {
     display: flex; align-items: center; gap: 10px;
     color: var(--text); font-size: 12.5pt; font-weight: 700; line-height: 1.4;
