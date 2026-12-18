@@ -4,6 +4,19 @@
 <meta charset="UTF-8">
 <title>জৈব রসায়ন — সম্পূর্ণ বিক্রিয়া সংকলন (HSC & Admission B&W)</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light dark">
+<script>
+  const themePreferenceKey = 'organic-reaction-theme';
+  const systemThemeQuery = matchMedia('(prefers-color-scheme: dark)');
+  let themePreference = 'auto';
+  try {
+    const savedTheme = localStorage.getItem(themePreferenceKey);
+    if (['auto', 'light', 'dark'].includes(savedTheme)) themePreference = savedTheme;
+  } catch (_) {}
+  document.documentElement.dataset.themeMode = themePreference;
+  document.documentElement.dataset.theme =
+    themePreference === 'auto' ? (systemThemeQuery.matches ? 'dark' : 'light') : themePreference;
+</script>
 <!--link rel="icon" href="favicon.png" type="image/png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"-->
 <link rel="icon" type="image/png" href="favicon-light.png" media="(prefers-color-scheme: light)">
@@ -11,39 +24,86 @@
 <style>
   @page { size: A4 portrait; margin: 11mm 10mm 13mm 10mm; }
   * { box-sizing: border-box; }
+  :root {
+    color-scheme: light;
+    --page-bg: #ffffff;
+    --text: #000000;
+    --header-bg: #ffffff;
+    --chapter-bg: #111111;
+    --chapter-text: #ffffff;
+    --title-bg: #f5f5f5;
+    --title-text: #222222;
+    --section-bg: #ededed;
+    --table-head-bg: #e5e5e5;
+    --table-row-even-bg: #f7f7f7;
+    --border: #000000;
+    --cell-border: #333333;
+    --notes-bg: #f7f7f7;
+    --toggle-bg: #ffffff;
+    --toggle-text: #111111;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --page-bg: #121212;
+    --text: #f1f1f1;
+    --header-bg: #1b1b1b;
+    --chapter-bg: #090909;
+    --chapter-text: #ffffff;
+    --title-bg: #242424;
+    --title-text: #d8d8d8;
+    --section-bg: #292929;
+    --table-head-bg: #303030;
+    --table-row-even-bg: #1a1a1a;
+    --border: #a6a6a6;
+    --cell-border: #777777;
+    --notes-bg: #1b1b1b;
+    --toggle-bg: #2c2c2c;
+    --toggle-text: #f5f5f5;
+  }
   body {
     font-family: 'Noto Sans Bengali', 'Kalpurush', 'SolaimanLipi', 'Nirmala UI', sans-serif;
     font-size: 10.5pt;
     line-height: 1.5;
-    color: #000000;
-    background: #ffffff;
+    color: var(--text);
+    background: var(--page-bg);
     margin: 0; padding: 0;
+    transition: color 0.2s ease, background-color 0.2s ease;
   }
   .container { max-width: 210mm; margin: 0 auto; padding: 4px 6px; }
+  .theme-toggle {
+    position: fixed; top: 12px; right: 12px; z-index: 1000;
+    width: 44px; height: 44px; padding: 0;
+    display: inline-grid; place-items: center;
+    border: 1.5px solid var(--border); border-radius: 50%;
+    background: var(--toggle-bg); color: var(--toggle-text);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    cursor: pointer; font-size: 19pt; line-height: 1;
+  }
+  .theme-toggle:focus-visible { outline: 3px solid #4d90fe; outline-offset: 2px; }
   .doc-header {
     display: flex; align-items: stretch;
-    border: 2px solid #000000; border-radius: 5px;
-    overflow: hidden; margin-bottom: 16px; background: #ffffff;
+    border: 2px solid var(--border); border-radius: 5px;
+    overflow: hidden; margin-bottom: 16px; background: var(--header-bg);
   }
   .chapter-box {
-    background: #111111; color: #ffffff; padding: 12px 20px;
+    background: var(--chapter-bg); color: var(--chapter-text); padding: 12px 20px;
     text-align: center; display: flex; flex-direction: column;
     justify-content: center; min-width: 110px;
   }
-  .chapter-box small { font-size: 10pt; color: #e5e5e5; }
+  .chapter-box small { font-size: 10pt; color: var(--chapter-text); opacity: 0.82; }
   .chapter-box strong { font-size: 22pt; line-height: 1.1; }
   .title-box {
     padding: 12px 18px; flex: 1; display: flex;
     flex-direction: column; justify-content: center;
-    background: #f5f5f5; border-left: 2px solid #000000;
+    background: var(--title-bg); border-left: 2px solid var(--border);
   }
-  .title-box h1 { margin: 0; font-size: 16.5pt; color: #000000; font-weight: 700; }
-  .title-box p { margin: 3px 0 0; font-size: 9.5pt; color: #222222; }
+  .title-box h1 { margin: 0; font-size: 16.5pt; color: var(--text); font-weight: 700; }
+  .title-box p { margin: 3px 0 0; font-size: 9.5pt; color: var(--title-text); }
 
   .sec-title {
-    display: inline-block; background: #ededed; color: #000000;
+    display: inline-block; background: var(--section-bg); color: var(--text);
     font-size: 11.2pt; font-weight: 700; padding: 5px 14px;
-    border: 1.5px solid #000000; border-left: 6px solid #000000;
+    border: 1.5px solid var(--border); border-left: 6px solid var(--border);
     border-radius: 4px; margin: 16px 0 8px;
     break-after: avoid; page-break-after: avoid;
   }
@@ -51,12 +111,12 @@
   thead { display: table-header-group; }
   tr { break-inside: avoid; page-break-inside: avoid; }
   th {
-    background: #e5e5e5; color: #000000; font-weight: 700;
+    background: var(--table-head-bg); color: var(--text); font-weight: 700;
     text-align: center; padding: 7px 6px;
-    border: 1.2px solid #000000; font-size: 10.2pt;
+    border: 1.2px solid var(--border); font-size: 10.2pt;
   }
-  td { border: 1px solid #333333; padding: 6px 8px; vertical-align: middle; color: #000000; }
-  tbody tr:nth-child(even) { background-color: #f7f7f7; }
+  td { border: 1px solid var(--cell-border); padding: 6px 8px; vertical-align: middle; color: var(--text); }
+  tbody tr:nth-child(even) { background-color: var(--table-row-even-bg); }
 
   .c-name { width: 21%; text-align: center; font-weight: 700; }
   .c-cond { width: 22%; text-align: center; font-size: 9.3pt; }
@@ -66,24 +126,43 @@
     display: inline-flex; flex-direction: column; align-items: center;
     vertical-align: middle; margin: 0 5px; line-height: 1.1;
   }
-  .ar .t { font-size: 8.2pt; color: #000000; font-weight: 500; white-space: nowrap; }
-  .ar .s { font-size: 12.5pt; line-height: 0.72; color: #000000; }
+  .ar .t { font-size: 8.2pt; color: var(--text); font-weight: 500; white-space: nowrap; }
+  .ar .s { font-size: 12.5pt; line-height: 0.72; color: var(--text); }
 
   .notes-box {
-    margin-top: 16px; border: 1.5px solid #000000; border-radius: 5px;
-    background: #f7f7f7; padding: 12px 16px;
+    margin-top: 16px; border: 1.5px solid var(--border); border-radius: 5px;
+    background: var(--notes-bg); padding: 12px 16px;
     break-inside: avoid; page-break-inside: avoid;
   }
-  .notes-box h3 { margin: 0 0 8px; font-size: 11.2pt; border-bottom: 1.5px solid #000000; padding-bottom: 4px; }
+  .notes-box h3 { margin: 0 0 8px; font-size: 11.2pt; border-bottom: 1.5px solid var(--border); padding-bottom: 4px; }
   .notes-box ul { margin: 0; padding-left: 20px; font-size: 9.8pt; line-height: 1.55; }
   .notes-box li { margin-bottom: 4px; }
   @media print {
+    :root,
+    :root[data-theme="dark"] {
+      color-scheme: light;
+      --page-bg: #ffffff;
+      --text: #000000;
+      --header-bg: #ffffff;
+      --chapter-bg: #111111;
+      --chapter-text: #ffffff;
+      --title-bg: #f5f5f5;
+      --title-text: #222222;
+      --section-bg: #ededed;
+      --table-head-bg: #e5e5e5;
+      --table-row-even-bg: #f7f7f7;
+      --border: #000000;
+      --cell-border: #333333;
+      --notes-bg: #f7f7f7;
+    }
     body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .container { padding: 0; }
+    .theme-toggle { display: none; }
   }
 </style>
 </head>
 <body>
+<button class="theme-toggle" type="button" aria-label="ডার্ক মোড চালু করুন" title="থিম পরিবর্তন"></button>
 <div class="container">
   <div class="doc-header">
     <div class="chapter-box"><small>অধ্যায়</small><strong>০২</strong></div>
@@ -107,6 +186,38 @@
 </div>
 
 <script>
+const themeToggle = document.querySelector('.theme-toggle');
+const themeModes = ['auto', 'light', 'dark'];
+
+function updateTheme(preference) {
+  const theme = preference === 'auto' ? (systemThemeQuery.matches ? 'dark' : 'light') : preference;
+  const modeLabels = { auto: 'স্বয়ংক্রিয়', light: 'লাইট', dark: 'ডার্ক' };
+  const nextMode = themeModes[(themeModes.indexOf(preference) + 1) % themeModes.length];
+  document.documentElement.dataset.themeMode = preference;
+  document.documentElement.dataset.theme = theme;
+  themeToggle.textContent = preference === 'auto' ? '◐' : preference === 'light' ? '☀' : '☾';
+  themeToggle.setAttribute(
+    'aria-label',
+    `বর্তমান থিম ${modeLabels[preference]} (${theme === 'dark' ? 'ডার্ক' : 'লাইট'}); পরবর্তী ${modeLabels[nextMode]}`
+  );
+  themeToggle.setAttribute('title', `থিম: ${modeLabels[preference]} · পরবর্তী: ${modeLabels[nextMode]}`);
+}
+
+updateTheme(document.documentElement.dataset.themeMode || 'auto');
+
+themeToggle.addEventListener('click', () => {
+  const currentMode = document.documentElement.dataset.themeMode || 'auto';
+  const nextMode = themeModes[(themeModes.indexOf(currentMode) + 1) % themeModes.length];
+  try {
+    localStorage.setItem(themePreferenceKey, nextMode);
+  } catch (_) {}
+  updateTheme(nextMode);
+});
+
+systemThemeQuery.addEventListener('change', () => {
+  if (document.documentElement.dataset.themeMode === 'auto') updateTheme('auto');
+});
+
 const masterData = {
   "sections": [
     {
