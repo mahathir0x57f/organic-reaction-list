@@ -264,13 +264,14 @@ function splitConditions(text) {
 
 // Case-sensitive on purpose: "Co" must not match the "CO" in CH3COCH3 / CH3COONa.
 const catalystPattern = new RegExp((
-  '(?<![A-Za-z-])(?:Pd|Pt|Ni|Co|Fe|Cu|Hg)(?![a-z])' +
-  '|AlCl3|FeCl3|ZnCl2|Cr2O3|Al2O3|TiCl4|Sb2O3|Zn\\(OAc\\)2|Cu2X2|Red P|H3PO4|P2O5|KHSO4' +
+  '(?<![A-Za-z-])(?:Pd|Pt|Ni|Co|Fe|Cu|Hg|Zn|Sn|Mn|Os|Cr)(?![a-z])' +
+  '|BaSO4|Pd(?:\\/C|-C)?|PtO2|Raney(?: Ni)?|AlCl3|FeCl3|ZnCl2|Cr2O3|Al2O3|TiCl4|Sb2O3|Zn\\(OAc\\)2|Cu2X2|Red P|H3PO4|P2O5|KHSO4' +
+  '|NaBH4|LiAlH4|SnCl2|Hg2F2|HgSO4|CrO2Cl2|MnO2|KMnO4|K2Cr2O7|OsO4|NBS|NaOR' +
   '|R2O2|H2O2|\\(NH4\\)2S2O8|Lindlar|Ziegler|জিগলার|প্রভাবক|[Cc]atalyst' +
   '|পারঅক্সাইড|ডায়াস্টেজ|মল্টেজ|জাইমেজ').normalize('NFC')
 );
 // Acid / initiator / base-catalyst conditions that must match the whole item
-const catalystExact = new RegExp('^(?:Na|O2|CH3COONa|(?:\\S+\\. )?(?:গাঢ় |লঘু |\\d+% )?H2SO4(?: \\/ H3PO4)?)$'.normalize('NFC'));
+const catalystExact = new RegExp('^(?:Na|O2|CH3COONa|NaOH|KOH(?:\\(alc\\))?|NH3|পিরিডিন|(?:\\S+\\. )?(?:গাঢ় |লঘু |\\d+% )?H2SO4(?: \\/ H3PO4)?)$'.normalize('NFC'));
 const temperaturePattern = new RegExp('কক্ষ তাপ|তাপ|চাপ|উষ্ণ|উত্তপ্ত|Δ|h[νv]|\\d+(?:\\.\\d+)?\\s*(?:°\\s*C|K\\b|atm\\b)'.normalize('NFC'));
 
 function conditionCategory(rawCondition) {
@@ -299,16 +300,38 @@ function precipitateClass(product) {
   if (!/(?:↓|অধঃক্ষেপ|বর্ণ)/.test(product)) return '';
   const colors = [
     ['হলুদ', 'yellow'],
+    ['yellow', 'yellow'],
     ['সাদা', 'white'],
+    ['white', 'white'],
     ['লাল', 'red'],
+    ['red', 'red'],
     ['নীল', 'blue'],
+    ['blue', 'blue'],
     ['বেগুনি', 'purple'],
+    ['purple', 'purple'],
     ['কমলা', 'orange'],
+    ['orange', 'orange'],
     ['সবুজ', 'green'],
-    ['গোলাপি', 'pink']
+    ['green', 'green'],
+    ['গোলাপি', 'pink'],
+    ['ম্যাজেন্টা', 'pink'],
+    ['magenta', 'pink'],
+    ['pink', 'pink'],
+    ['রূপালি', 'silver'],
+    ['সিলভার', 'silver'],
+    ['silver', 'silver'],
+    ['ধূসর', 'gray'],
+    ['gray', 'gray'],
+    ['grey', 'gray'],
+    ['কালো', 'black'],
+    ['black', 'black'],
+    ['বাদামি', 'brown'],
+    ['brown', 'brown']
   ];
-  const color = colors.find(([label]) => product.includes(label));
-  return color ? `precipitate--${color[1]}` : '';
+  return [...new Set(colors
+    .filter(([label]) => product.includes(label))
+    .map(([, className]) => `precipitate--${className}`))]
+    .join(' ');
 }
 
 const app = document.getElementById('app');

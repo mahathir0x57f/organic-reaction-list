@@ -39,6 +39,10 @@
     --precipitate-orange: #c2410c;
     --precipitate-green: #15803d;
     --precipitate-pink: #be185d;
+    --precipitate-silver: #667085;
+    --precipitate-gray: #667085;
+    --precipitate-black: #141821;
+    --precipitate-brown: #7a4e1d;
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
@@ -77,6 +81,10 @@
     --precipitate-orange: #ffb26b;
     --precipitate-green: #86efac;
     --precipitate-pink: #f9a8d4;
+    --precipitate-silver: #d0d5dd;
+    --precipitate-gray: #d0d5dd;
+    --precipitate-black: #ffffff;
+    --precipitate-brown: #d4a373;
   }
   body {
     font-family: 'Noto Sans Bengali', 'Kalpurush', 'SolaimanLipi', 'Nirmala UI', sans-serif;
@@ -239,6 +247,10 @@
   .precipitate--orange { color: var(--precipitate-orange); }
   .precipitate--green { color: var(--precipitate-green); }
   .precipitate--pink { color: var(--precipitate-pink); }
+  .precipitate--silver { color: var(--precipitate-silver); }
+  .precipitate--gray { color: var(--precipitate-gray); }
+  .precipitate--black { color: var(--precipitate-black); }
+  .precipitate--brown { color: var(--precipitate-brown); }
 
   .ar {
     display: inline-flex; flex-direction: column; align-items: center;
@@ -349,6 +361,10 @@
       --precipitate-orange: #000000;
       --precipitate-green: #000000;
       --precipitate-pink: #000000;
+      --precipitate-silver: #000000;
+      --precipitate-gray: #000000;
+      --precipitate-black: #000000;
+      --precipitate-brown: #000000;
     }
     body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .container { min-height: 0; padding: 0; max-width: none; }
