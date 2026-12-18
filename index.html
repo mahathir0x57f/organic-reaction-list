@@ -26,9 +26,34 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<button class="theme-toggle" type="button" aria-label="থিম পরিবর্তন">
-  <span class="material-symbols-rounded" aria-hidden="true">brightness_auto</span>
+<button class="settings-handle" id="settingsHandle" type="button" aria-label="সেটিংস খুলুন" aria-expanded="false" title="সেটিংস">
+  <span class="material-symbols-rounded" aria-hidden="true">tune</span>
 </button>
+<aside class="settings-panel" id="settingsPanel" aria-label="ডিসপ্লে সেটিংস">
+  <div class="settings-head">
+    <span>ডিসপ্লে সেটিংস</span>
+    <button class="settings-close" id="settingsClose" type="button" aria-label="বন্ধ করুন"><span class="material-symbols-rounded" aria-hidden="true">close</span></button>
+  </div>
+  <div class="settings-row">
+    <span class="settings-label">থিম</span>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="থিম পরিবর্তন">
+      <span class="material-symbols-rounded" aria-hidden="true">brightness_auto</span>
+      <span class="theme-toggle-text">স্বয়ংক্রিয়</span>
+    </button>
+  </div>
+  <label class="settings-row settings-row-toggle" for="monoToggle">
+    <span class="settings-label">মনোক্রোম মোড</span>
+    <input type="checkbox" id="monoToggle">
+  </label>
+  <div class="settings-row settings-row-col">
+    <div class="settings-row-top">
+      <label class="settings-label" for="blueLightRange">ব্লু লাইট ফিল্টার</label>
+      <span id="blueLightValue" class="settings-value">0%</span>
+    </div>
+    <input type="range" id="blueLightRange" min="0" max="80" value="0">
+  </div>
+</aside>
+<div id="blueLightOverlay" aria-hidden="true"></div>
 <div class="container">
   <aside class="view-notice" id="viewNotice" role="note">
     <span class="material-symbols-rounded" aria-hidden="true">info</span>

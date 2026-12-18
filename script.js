@@ -1,6 +1,14 @@
-const themeToggle = document.querySelector('.theme-toggle');
+const themeToggle = document.getElementById('themeToggle');
 const themeIcon = themeToggle.querySelector('.material-symbols-rounded');
+const themeText = themeToggle.querySelector('.theme-toggle-text');
 const themeModes = ['auto', 'light', 'dark'];
+const settingsHandle = document.getElementById('settingsHandle');
+const settingsPanel = document.getElementById('settingsPanel');
+const settingsClose = document.getElementById('settingsClose');
+const monoToggle = document.getElementById('monoToggle');
+const blueLightRange = document.getElementById('blueLightRange');
+const blueLightValue = document.getElementById('blueLightValue');
+const blueLightOverlay = document.getElementById('blueLightOverlay');
 
 function updateTheme(preference) {
   const theme = preference === 'auto' ? (systemThemeQuery.matches ? 'dark' : 'light') : preference;
@@ -10,27 +18,54 @@ function updateTheme(preference) {
   document.documentElement.dataset.themeMode = preference;
   document.documentElement.dataset.theme = theme;
   themeIcon.textContent = modeIcons[preference];
-  themeToggle.setAttribute(
-    'aria-label',
-    `বর্তমান থিম ${modeLabels[preference]} (${theme === 'dark' ? 'ডার্ক' : 'লাইট'}); পরবর্তী ${modeLabels[nextMode]}`
-  );
-  themeToggle.setAttribute('title', `থিম: ${modeLabels[preference]} · পরবর্তী: ${modeLabels[nextMode]}`);
+  themeText.textContent = modeLabels[preference];
+  themeToggle.setAttribute('aria-label', `বর্তমান থিম ${modeLabels[preference]}; পরবর্তী ${modeLabels[nextMode]}`);
+  themeToggle.title = `থিম: ${modeLabels[preference]}`;
+}
+function setPanel(open) {
+  settingsPanel.classList.toggle('open', open);
+  settingsHandle.setAttribute('aria-expanded', String(open));
+}
+settingsHandle.addEventListener('click', () => setPanel(!settingsPanel.classList.contains('open')));
+settingsClose.addEventListener('click', () => setPanel(false));
+document.addEventListener('click', (e) => {
+  if (settingsPanel.classList.contains('open') && !settingsPanel.contains(e.target) && !settingsHandle.contains(e.target)) setPanel(false);
+});
+
+function applyBlueLight(v) {
+  const n = Math.max(0, Math.min(80, Number(v) || 0));
+  blueLightRange.value = String(n);
+  blueLightValue.textContent = n + '%';
+  // Put the tint on a fixed overlay that is NOT grayscaled in mono mode,
+  // and on the page background so the warm color still shows while content is grayscale.
+  const alpha = String(n / 100 * 0.35);
+  blueLightOverlay.style.opacity = alpha;
+  const warm = `rgba(255, 170, 60, ${alpha})`;
+  document.documentElement.style.setProperty('--blue-filter-color', warm);
+  document.body.style.backgroundColor = n > 0 ? warm : '';
+  try { localStorage.setItem('organic-reaction-blue-light', String(n)); } catch (_) {}
+}
+function applyMono(on) {
+  document.documentElement.dataset.mono = String(on);
+  monoToggle.checked = on;
+  try { localStorage.setItem('organic-reaction-mono', on ? 'true' : 'false'); } catch (_) {}
 }
 
 updateTheme(document.documentElement.dataset.themeMode || 'auto');
+try { applyMono(localStorage.getItem('organic-reaction-mono') === 'true'); } catch (_) { applyMono(false); }
+try { applyBlueLight(localStorage.getItem('organic-reaction-blue-light') || '0'); } catch (_) { applyBlueLight(0); }
 
 themeToggle.addEventListener('click', () => {
   const currentMode = document.documentElement.dataset.themeMode || 'auto';
   const nextMode = themeModes[(themeModes.indexOf(currentMode) + 1) % themeModes.length];
-  try {
-    localStorage.setItem(themePreferenceKey, nextMode);
-  } catch (_) {}
+  try { localStorage.setItem(themePreferenceKey, nextMode); } catch (_) {}
   updateTheme(nextMode);
 });
-
 systemThemeQuery.addEventListener('change', () => {
   if (document.documentElement.dataset.themeMode === 'auto') updateTheme('auto');
 });
+monoToggle.addEventListener('change', () => applyMono(monoToggle.checked));
+blueLightRange.addEventListener('input', () => applyBlueLight(blueLightRange.value));
 
 const viewNotice = document.getElementById('viewNotice');
 const dismissViewNotice = document.getElementById('dismissViewNotice');
