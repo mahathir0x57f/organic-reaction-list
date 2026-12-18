@@ -38,6 +38,7 @@
     --precipitate-purple: #7f56d9;
     --precipitate-orange: #c2410c;
     --precipitate-green: #15803d;
+    --precipitate-pink: #be185d;
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
@@ -75,6 +76,7 @@
     --precipitate-purple: #c4a7ff;
     --precipitate-orange: #ffb26b;
     --precipitate-green: #86efac;
+    --precipitate-pink: #f9a8d4;
   }
   body {
     font-family: 'Noto Sans Bengali', 'Kalpurush', 'SolaimanLipi', 'Nirmala UI', sans-serif;
@@ -230,11 +232,13 @@
   .legend-precipitate-mark { width: 9px; height: 9px; border-radius: 50%; background: conic-gradient(#eab308 0 25%, #f8fafc 25% 50%, #ef4444 50% 75%, #3b82f6 75%); }
   .precipitate--yellow { color: var(--precipitate-yellow); }
   .precipitate--white { color: var(--text); background: var(--precipitate-white-bg); border-radius: 6px; padding: 1px 7px; }
+  .main-product.precipitate--white { background: var(--product-bg); box-shadow: inset 0 0 0 1.5px var(--muted-text); }
   .precipitate--red { color: var(--precipitate-red); }
   .precipitate--blue { color: var(--precipitate-blue); }
   .precipitate--purple { color: var(--precipitate-purple); }
   .precipitate--orange { color: var(--precipitate-orange); }
   .precipitate--green { color: var(--precipitate-green); }
+  .precipitate--pink { color: var(--precipitate-pink); }
 
   .ar {
     display: inline-flex; flex-direction: column; align-items: center;
@@ -338,11 +342,18 @@
       --temperature: #000000;
       --temperature-bg: #ffffff;
       --precipitate-white-bg: #eeeeee;
+      --precipitate-yellow: #000000;
+      --precipitate-red: #000000;
+      --precipitate-blue: #000000;
+      --precipitate-purple: #000000;
+      --precipitate-orange: #000000;
+      --precipitate-green: #000000;
+      --precipitate-pink: #000000;
     }
     body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .container { min-height: 0; padding: 0; max-width: none; }
     .doc-header { margin-top: 0; box-shadow: none; border-radius: 5px; }
-    .theme-toggle, .jump-nav, .view-notice { display: none; }
+    .theme-toggle, .jump-nav, .view-notice, .view-notice-close, .accuracy-notice-close { display: none; }
     .table-wrap { overflow: visible; box-shadow: none; border: 0; border-radius: 0; }
     th, td, td + td, th + th, tbody tr:first-child td { border: 1px solid var(--cell-border); }
     .notes-box, .notes-box li { box-shadow: none; }

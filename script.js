@@ -101,7 +101,7 @@ const masterData = {
     {
       "zone": "৩. হ্যালোঅ্যালকেন, অ্যালকোহল, ইথার ও ক্লোরোফর্ম",
       "reactions": [
-        {"reactants": ["CH3CH2Cl", "NaI"], "conditions": ["শুষ্ক CH3COCH3"], "products": ["CH3CH2I", "NaCl↓"], "label": "ফিনকেলস্টেইন বিক্রিয়া"},
+        {"reactants": ["CH3CH2Cl", "NaI"], "conditions": ["শুষ্ক CH3COCH3"], "products": ["CH3CH2I", "NaCl↓ (সাদা অধঃক্ষেপ)"], "label": "ফিনকেলস্টেইন বিক্রিয়া"},
         {"reactants": ["2CH3CH2Cl", "Hg2F2"], "conditions": ["–"], "products": ["2CH3CH2F", "Hg2Cl2"], "label": "সোয়ার্টস বিক্রিয়া (Swarts)"},
         {"reactants": ["R-OH", "SOCl2"], "conditions": ["পিরিডিন", "Δ"], "products": ["R-Cl", "HCl↑", "SO2↑"], "label": "ডার্জেন বিক্রিয়া (Darzen)"},
         {"reactants": ["R-X", "R'-ONa"], "conditions": ["Δ"], "products": ["R-O-R'", "NaX"], "label": "উইলিয়ামসন ইথার সংশ্লেষণ"},
@@ -128,7 +128,7 @@ const masterData = {
         {"reactants": ["2CH3CHO"], "conditions": ["লঘু NaOH", "20°C–30°C"], "products": ["CH3CH(OH)CH2CHO → CH3CH=CHCHO"], "label": "অ্যালডল ঘনীভবন (α-H যুক্ত)"},
         {"reactants": ["R-CO-CH3", "3I2", "4NaOH"], "conditions": ["Δ (60°C)"], "products": ["CHI3↓ (হলুদ অধঃক্ষেপ)", "RCOONa", "3NaI", "3H2O"], "label": "হ্যালোফরম / আয়োডোফরম বিক্রিয়া"},
         {"reactants": ["RCHO", "2[Ag(NH3)2]OH"], "conditions": ["50°C–60°C"], "products": ["2Ag↓ (সিলভার মিরর)", "RCOONH4", "3NH3", "H2O"], "label": "টলেন বিকারক পরীক্ষা"},
-        {"reactants": ["RCHO", "2Cu(OH)2", "NaOH"], "conditions": ["Δ"], "products": ["RCOONa", "Cu2O↓ (লাল অধঃক্ষেপ)", "3H2O"], "label": "ফেহলিং দ্রবণ পরীক্ষা"},
+        {"reactants": ["RCHO", "2Cu(OH)2", "NaOH"], "conditions": ["Δ"], "products": ["Cu2O↓ (লাল অধঃক্ষেপ)", "RCOONa", "3H2O"], "label": "ফেহলিং দ্রবণ পরীক্ষা"},
         {"reactants": ["RCHO / R2CO", "2,4-DNP"], "conditions": ["-H2O"], "products": ["2,4-DNP Hydrazone↓ (হলুদ/কমলা)"], "label": "কার্বনিল মূলক শনাক্তকরণ"},
         {"reactants": ["RCHO", "সিফ বিকারক (বর্ণহীন)"], "conditions": ["কক্ষ তাপমাত্রা"], "products": ["গোলাপি/ম্যাজেন্টা বর্ণ"], "label": "সিফ বিকারক পরীক্ষা"},
         {"reactants": ["RCHO", "NH2-Y"], "conditions": ["-H2O"], "products": ["RCH=N-Y"], "label": "কার্বনিল ঘনীভবন বিক্রিয়া"},
@@ -138,7 +138,7 @@ const masterData = {
         {"reactants": ["CH3CH2COCl", "H2"], "conditions": ["Pd, BaSO4"], "products": ["CH3CH2CHO", "HCl"], "label": "রোজেনমুন্ড বিজারণ"},
         {"reactants": ["R-C≡N", "2[H]"], "conditions": ["SnCl2 + HCl", "H2O, Δ"], "products": ["R-CHO", "NH4Cl"], "label": "স্টিফেন বিজারণ"},
         {"reactants": ["6HCHO", "4NH3"], "conditions": ["–"], "products": ["(CH2)6N4 (ইউরোট্রপিন)", "6H2O"], "label": "ইউরোট্রপিন প্রস্তুতি"},
-        {"reactants": ["3CH3CHO / 4CH3CHO"], "conditions": ["গাঢ় H2SO4 (কক্ষ তাপ / 0°C)"], "products": ["(CH3CHO)3 (প্যারালডিহাইড) / (CH3CHO)4 (মেটালডিহাইড)"], "label": "অ্যালডিহাইডের পলিমারকরণ"}
+        {"reactants": ["3CH3CHO / 4CH3CHO"], "conditions": ["গাঢ় H2SO4", "কক্ষ তাপ / 0°C"], "products": ["(CH3CHO)3 (প্যারালডিহাইড) / (CH3CHO)4 (মেটালডিহাইড)"], "label": "অ্যালডিহাইডের পলিমারকরণ"}
       ]
     },
     {
@@ -169,7 +169,7 @@ const masterData = {
         {"reactants": ["Benzene", "Cl2"], "conditions": ["FeCl3 / AlCl3"], "products": ["Chlorobenzene", "HCl"], "label": "হ্যালোজেনেশন"},
         {"reactants": ["Benzene", "CH3Cl"], "conditions": ["anhydrous AlCl3"], "products": ["Toluene", "HCl"], "label": "ফ্রিডেল-ক্রাফটস অ্যালকাইলেশন"},
         {"reactants": ["Benzene", "CH3COCl"], "conditions": ["anhydrous AlCl3"], "products": ["Acetophenone", "HCl"], "label": "ফ্রিডেল-ক্রাফটস অ্যাসাইলেশন"},
-        {"reactants": ["C6H6", "CO", "HCl"], "conditions": ["অনার্দ্র AlCl3"], "products": ["C6H5CHO", "HCl"], "label": "গ্যাটারম্যান-কচ বিক্রিয়া"},
+        {"reactants": ["C6H6", "CO", "HCl"], "conditions": ["অনার্দ্র AlCl3"], "products": ["C6H5CHO"], "label": "গ্যাটারম্যান-কচ বিক্রিয়া"},
         {"reactants": ["C6H5CH3", "2[O]"], "conditions": ["CrO2Cl2 বা MnO2/65% H2SO4", "45°C"], "products": ["C6H5CHO", "H2O"], "label": "ইটার্ড বিক্রিয়া (Etard)"},
         {"reactants": ["C6H5CH3", "3[O]"], "conditions": ["KMnO4 (H+/OH-)", "Δ"], "products": ["C6H5COOH", "H2O"], "label": "টলুইনের পার্শ্ব-শিকল জারণ"},
         {"reactants": ["C6H5CHO", "(CH3CO)2O"], "conditions": ["CH3COONa", "180°C"], "products": ["C6H5CH=CH-COOH (সিনামিক এসিড)", "CH3COOH"], "label": "পার্কিন বিক্রিয়া"},
@@ -178,7 +178,7 @@ const masterData = {
         {"reactants": ["C6H5ONa", "CO2"], "conditions": ["130°C, 5–7 atm", "H3O+"], "products": ["স্যালিসাইলিক এসিড"], "label": "কোব বিক্রিয়া (Kolbe)"},
         {"reactants": ["C6H5Cl", "2NaOH"], "conditions": ["400°C, 150 atm", "H3O+"], "products": ["C6H5OH", "NaCl"], "label": "ডাউ পদ্ধতি (Dow's Process)"},
         {"reactants": ["C6H5CH(CH3)2", "O2"], "conditions": ["Co, 130°C", "লঘু H2SO4"], "products": ["C6H5OH", "CH3COCH3"], "label": "কিউমিন-ফেনল প্রস্তুতি"},
-        {"reactants": ["2C6H5-OCOCH3"], "conditions": ["অনার্দ্র AlCl3", "Δ"], "products": ["o/p-হাইড্রক্সি অ্যাসিটোফেনোন"], "label": "ফ্রিজ পুনর্বিন্যাস (Fries)"},
+        {"reactants": ["C6H5-OCOCH3"], "conditions": ["অনার্দ্র AlCl3", "Δ"], "products": ["o/p-হাইড্রক্সি অ্যাসিটোফেনোন"], "label": "ফ্রিজ পুনর্বিন্যাস (Fries)"},
         {"reactants": ["C6H5OH / C6H5NH2", "3Br2(aq)"], "conditions": ["কক্ষ তাপমাত্রা"], "products": ["2,4,6-ট্রাইব্রোমো যৌগ↓ (সাদা)", "3HBr"], "label": "ব্রোমিন পানি পরীক্ষা"},
         {"reactants": ["6C6H5OH", "FeCl3"], "conditions": ["কক্ষ তাপমাত্রা"], "products": ["[Fe(OC6H5)6]3- (বেগুনি বর্ণ)"], "label": "FeCl3 দ্বারা ফেনল শনাক্তকরণ"},
         {"reactants": ["C6H5OH", "NaNO2 + গাঢ় H2SO4"], "conditions": ["NaOH"], "products": ["ইন্ডোফেনল (লাল ⟶ নীল/সবুজ)"], "label": "লিবারম্যান পরীক্ষা"},
@@ -200,13 +200,13 @@ const masterData = {
         {"reactants": ["C6H5CH3", "3HNO3"], "conditions": ["গাঢ় H2SO4", "30°C → 60°C → 110°C"], "products": ["2,4,6-Trinitrotoluene (TNT)", "3H2O"], "label": "TNT প্রস্তুতি (৩ ধাপে)"},
         {"reactants": ["C6H5OH", "2H2SO4", "3HNO3"], "conditions": ["100°C"], "products": ["2,4,6-Trinitrophenol (পিকরিক এসিড)"], "label": "পিকরিক এসিড প্রস্তুতি"},
         {"reactants": ["CH2OH-CHOH-CH2OH", "3HONO2"], "conditions": ["গাঢ় H2SO4", "10°C–20°C"], "products": ["গ্লিসারিল ট্রাইনাইট্রেট (নাইট্রোগ্লিসারিন)", "3H2O"], "label": "নাইট্রোগ্লিসারিন (ডিনামাইট)"},
-        {"reactants": ["C6H5N2+Cl-", "2CH3I"], "conditions": ["১. AlCl3 ২. H2O/HCl (40°C) ৩. Cl2/Fe"], "products": ["4-Cl-3,5-(CH3)2C6H2OH (ডেটল)"], "label": "ডেটল (ক্লোরোজাইলিনল)"},
-        {"reactants": ["C6H5OH"], "conditions": ["১. লঘু HNO3 (20°C) ২. Sn/HCl ৩. (CH3CO)2O"], "products": ["HO-C6H4-NHCOCH3 (প্যারাসিটামল)"], "label": "প্যারাসিটামল (অ্যাসিট্যামিনোফেন)"},
+        {"reactants": ["C6H5N2+Cl-", "2CH3I"], "conditions": ["১. AlCl3", "২. H2O/HCl (40°C)", "৩. Cl2/Fe"], "products": ["4-Cl-3,5-(CH3)2C6H2OH (ডেটল)"], "label": "ডেটল (ক্লোরোজাইলিনল)"},
+        {"reactants": ["C6H5OH"], "conditions": ["১. লঘু HNO3 (20°C)", "২. Sn/HCl", "৩. (CH3CO)2O"], "products": ["HO-C6H4-NHCOCH3 (প্যারাসিটামল)"], "label": "প্যারাসিটামল (অ্যাসিট্যামিনোফেন)"},
         {"reactants": ["o-C6H4(OH)COOH", "(CH3CO)2O"], "conditions": ["গাঢ় H2SO4 / H3PO4", "50°C–60°C"], "products": ["o-C6H4(OCOCH3)COOH (অ্যাসপিরিন)", "CH3COOH"], "label": "অ্যাসপিরিন প্রস্তুতি"},
         {"reactants": ["o-C6H4(OH)COOH", "CH3OH"], "conditions": ["গাঢ় H2SO4", "Δ"], "products": ["মিথাইল স্যালিসাইলেট (উইন্টারগ্রিন)", "H2O"], "label": "অয়েল অব উইন্টারগ্রিন"},
         {"reactants": ["CCl3CHO", "2C6H5Cl"], "conditions": ["গাঢ় H2SO4", "Δ"], "products": ["CCl3-CH(C6H4Cl)2 (DDT)", "H2O"], "label": "ডিডিটি (DDT) প্রস্তুতি"},
         {"reactants": ["C6H6", "3Cl2"], "conditions": ["সূর্যালোক (hν)"], "products": ["C6H6Cl6 (গ্যামাক্সিন / BHC)"], "label": "গ্যামাক্সিন (লিন্ডেন)"},
-        {"reactants": ["R-C6H5 (লরাইল বেনজিন)"], "conditions": ["১. গাঢ় H2SO4 ২. NaOH"], "products": ["R-C6H4-SO3-Na+ (ডিটারজেন্ট)"], "label": "ডিটারজেন্ট প্রস্তুতি"}
+        {"reactants": ["R-C6H5 (লরাইল বেনজিন)"], "conditions": ["১. গাঢ় H2SO4", "২. NaOH"], "products": ["R-C6H4-SO3-Na+ (ডিটারজেন্ট)"], "label": "ডিটারজেন্ট প্রস্তুতি"}
       ]
     },
     {
@@ -248,16 +248,43 @@ function fmtChem(str) {
   return s;
 }
 
+// Split on commas that are not inside (...) or [...]
+function splitConditions(text) {
+  const parts = [];
+  let depth = 0, current = '';
+  for (const ch of text) {
+    if (ch === '(' || ch === '[') depth++;
+    if (ch === ')' || ch === ']') depth = Math.max(0, depth - 1);
+    if (ch === ',' && depth === 0) { parts.push(current.trim()); current = ''; continue; }
+    current += ch;
+  }
+  parts.push(current.trim());
+  return parts.filter(Boolean);
+}
+
+// Case-sensitive on purpose: "Co" must not match the "CO" in CH3COCH3 / CH3COONa.
+const catalystPattern = new RegExp((
+  '(?<![A-Za-z-])(?:Pd|Pt|Ni|Co|Fe|Cu|Hg)(?![a-z])' +
+  '|AlCl3|FeCl3|ZnCl2|Cr2O3|Al2O3|TiCl4|Sb2O3|Zn\\(OAc\\)2|Cu2X2|Red P|H3PO4|P2O5|KHSO4' +
+  '|R2O2|H2O2|\\(NH4\\)2S2O8|Lindlar|Ziegler|জিগলার|প্রভাবক|[Cc]atalyst' +
+  '|পারঅক্সাইড|ডায়াস্টেজ|মল্টেজ|জাইমেজ').normalize('NFC')
+);
+// Acid / initiator / base-catalyst conditions that must match the whole item
+const catalystExact = new RegExp('^(?:Na|O2|CH3COONa|(?:\\S+\\. )?(?:গাঢ় |লঘু |\\d+% )?H2SO4(?: \\/ H3PO4)?)$'.normalize('NFC'));
+const temperaturePattern = new RegExp('কক্ষ তাপ|তাপ|চাপ|উষ্ণ|উত্তপ্ত|Δ|h[νv]|\\d+(?:\\.\\d+)?\\s*(?:°\\s*C|K\\b|atm\\b)'.normalize('NFC'));
+
+function conditionCategory(rawCondition) {
+  const condition = rawCondition.normalize('NFC');
+  if (catalystExact.test(condition) || catalystPattern.test(condition)) return 'condition-catalyst';
+  if (temperaturePattern.test(condition)) return 'condition-temperature';
+  return '';
+}
+
 function formatConditions(conditions, forArrow = false) {
   if (!conditions.length) return forArrow ? '' : '–';
-  const catalystPattern = /Lindlar|Pd|Ni|Pt|Fe|Co|AlCl3|FeCl3|ZnCl2|Cr2O3|Al2O3|TiCl4|Sb2O3|Zn\(OAc\)2|Cu2X2|Ziegler|জিগলার|প্রভাবক|catalyst/i;
-  const temperaturePattern = /\d+(?:\.\d+)?\s*(?:°\s*C|K\b|atm\b)|\d+\s*–\s*\d+\s*(?:°C|K|atm)/i;
-  const items = conditions.map(condition => {
-    const category = catalystPattern.test(condition)
-      ? 'condition-catalyst'
-      : temperaturePattern.test(condition) ? 'condition-temperature' : '';
-    return `<span class="condition-item ${category}">${fmtChem(condition)}</span>`;
-  });
+  const items = conditions.flatMap(splitConditions).map(condition =>
+    `<span class="condition-item ${conditionCategory(condition)}">${fmtChem(condition)}</span>`
+  );
   const separator = '<span class="condition-separator">·</span>';
   return `<span class="condition-list${forArrow ? ' condition-list--arrow' : ''}">${items.join(separator)}</span>`;
 }
@@ -269,7 +296,7 @@ function formatChemicals(items, className) {
 }
 
 function precipitateClass(product) {
-  if (!/(?:↓|অধঃক্ষেপ)/.test(product)) return '';
+  if (!/(?:↓|অধঃক্ষেপ|বর্ণ)/.test(product)) return '';
   const colors = [
     ['হলুদ', 'yellow'],
     ['সাদা', 'white'],
@@ -277,7 +304,8 @@ function precipitateClass(product) {
     ['নীল', 'blue'],
     ['বেগুনি', 'purple'],
     ['কমলা', 'orange'],
-    ['সবুজ', 'green']
+    ['সবুজ', 'green'],
+    ['গোলাপি', 'pink']
   ];
   const color = colors.find(([label]) => product.includes(label));
   return color ? `precipitate--${color[1]}` : '';
