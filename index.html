@@ -30,9 +30,19 @@
   <span class="material-symbols-rounded" aria-hidden="true">brightness_auto</span>
 </button>
 <div class="container">
-  <aside class="view-notice" role="note">
+  <aside class="view-notice" id="viewNotice" role="note">
     <span class="material-symbols-rounded" aria-hidden="true">info</span>
-    <span>বক্স ভিউ ভালোভাবে দেখতে ব্রাউজারে Desktop mode চালু করুন অথবা PC-তে দেখুন।</span>
+    <span class="view-notice-text">বক্স ভিউ ভালোভাবে দেখতে ব্রাউজারে Desktop mode চালু করুন অথবা PC-তে দেখুন।</span>
+    <button class="view-notice-close" id="dismissViewNotice" type="button" aria-label="বার্তাটি বন্ধ করুন" title="বন্ধ করুন">
+      <span class="material-symbols-rounded" aria-hidden="true">close</span>
+    </button>
+  </aside>
+  <aside class="accuracy-notice" id="accuracyNotice" role="note">
+    <span class="material-symbols-rounded" aria-hidden="true">warning</span>
+    <span class="accuracy-notice-text">এই ওয়েবসাইটের তথ্যে ভুল থাকতে পারে—এর জন্য স্রষ্টা আন্তরিকভাবে দুঃখিত। কোনো ভুল পেলে অনুগ্রহ করে <a href="https://github.com/mhtr1407/organic-reaction-list/issues" target="_blank" rel="noopener noreferrer">GitHub-এ Issue খুলে জানান</a>।</span>
+    <button class="accuracy-notice-close" id="dismissAccuracyNotice" type="button" aria-label="বার্তাটি বন্ধ করুন" title="বন্ধ করুন">
+      <span class="material-symbols-rounded" aria-hidden="true">close</span>
+    </button>
   </aside>
   <div class="doc-header">
     <div class="chapter-box"><small>অধ্যায়</small><strong>০২</strong></div>

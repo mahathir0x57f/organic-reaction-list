@@ -32,6 +32,32 @@ systemThemeQuery.addEventListener('change', () => {
   if (document.documentElement.dataset.themeMode === 'auto') updateTheme('auto');
 });
 
+const viewNotice = document.getElementById('viewNotice');
+const dismissViewNotice = document.getElementById('dismissViewNotice');
+const viewNoticeDismissedKey = 'organic-reaction-view-notice-dismissed';
+try {
+  viewNotice.hidden = localStorage.getItem(viewNoticeDismissedKey) === 'true';
+} catch (_) {}
+dismissViewNotice.addEventListener('click', () => {
+  viewNotice.hidden = true;
+  try {
+    localStorage.setItem(viewNoticeDismissedKey, 'true');
+  } catch (_) {}
+});
+
+const accuracyNotice = document.getElementById('accuracyNotice');
+const dismissAccuracyNotice = document.getElementById('dismissAccuracyNotice');
+const accuracyNoticeDismissedKey = 'organic-reaction-accuracy-notice-dismissed';
+try {
+  accuracyNotice.hidden = localStorage.getItem(accuracyNoticeDismissedKey) === 'true';
+} catch (_) {}
+dismissAccuracyNotice.addEventListener('click', () => {
+  accuracyNotice.hidden = true;
+  try {
+    localStorage.setItem(accuracyNoticeDismissedKey, 'true');
+  } catch (_) {}
+});
+
 const masterData = {
   "sections": [
     {
