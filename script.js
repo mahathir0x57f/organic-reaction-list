@@ -36,18 +36,21 @@ function applyBlueLight(v) {
   const n = Math.max(0, Math.min(80, Number(v) || 0));
   blueLightRange.value = String(n);
   blueLightValue.textContent = n + '%';
-  // Put the tint on a fixed overlay that is NOT grayscaled in mono mode,
-  // and on the page background so the warm color still shows while content is grayscale.
-  const alpha = String(n / 100 * 0.35);
-  blueLightOverlay.style.opacity = alpha;
+  const alpha = n / 100 * 0.5;
+  // Inline styles win over any cached/stale CSS, so the tint survives mono mode
+  // even if an older stylesheet still tries to grayscale the overlay.
+  blueLightOverlay.style.filter = 'none';
+  blueLightOverlay.style.background = 'rgb(255, 170, 60)';
+  blueLightOverlay.style.opacity = String(alpha);
   const warm = `rgba(255, 170, 60, ${alpha})`;
   document.documentElement.style.setProperty('--blue-filter-color', warm);
-  document.body.style.backgroundColor = n > 0 ? warm : '';
+  document.body.style.backgroundColor = '';
   try { localStorage.setItem('organic-reaction-blue-light', String(n)); } catch (_) {}
 }
 function applyMono(on) {
   document.documentElement.dataset.mono = String(on);
   monoToggle.checked = on;
+  blueLightOverlay.style.filter = 'none';
   try { localStorage.setItem('organic-reaction-mono', on ? 'true' : 'false'); } catch (_) {}
 }
 

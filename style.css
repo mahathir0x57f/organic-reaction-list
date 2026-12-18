@@ -91,7 +91,7 @@
     font-size: 10.5pt;
     line-height: 1.55;
     color: var(--text);
-    background: var(--page-bg);
+    background: var(--blue-filter-color, var(--page-bg));
     margin: 0; padding: 0;
     transition: color 0.2s ease, background-color 0.2s ease;
   }
