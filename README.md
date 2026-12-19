@@ -1,4 +1,5 @@
 # Organic Reaction List
+vibecoded, idk how it works lol
 
 The reaction data is stored in a normalized SQLite database and rendered by the static page from a generated snapshot.
 

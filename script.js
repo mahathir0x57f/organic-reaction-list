@@ -182,17 +182,32 @@ const precipitateColors = [
 
 function formatProduct(product) {
   let html = fmtChem(product);
-  for (const [label, className] of precipitateColors) {
-    const escapedLabel = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const pattern = /^[a-z]+$/i.test(label)
-      ? `(?<![A-Za-z])${escapedLabel}(?![A-Za-z])`
-      : escapedLabel;
-    html = html.replace(
-      new RegExp(pattern, 'gi'),
-      match => `<span class="precipitate--${className}">${match}</span>`
-    );
+  // Only replace color words in text nodes (outside existing HTML tags) to avoid
+  // mangling attributes. Use a single-pass replacement so inserted markup is never
+  // re-matched (which previously produced broken nested spans).
+  const parts = html.split(/(<[^>]+>)/g);
+  const colorMap = new Map(precipitateColors.map(([label, className]) => [label.toLowerCase(), className]));
+  // Build one alternation, longest labels first to prefer specific matches (e.g. "ম্যাজেন্টা").
+  const labels = [...new Set(precipitateColors.map(([label]) => label))]
+    .sort((a, b) => b.length - a.length)
+    .map(label => label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const pattern = new RegExp(
+    labels.map(label => /^[a-z]+$/i.test(label.replace(/\\./g, ''))
+      ? `(?<![A-Za-z])${label}(?![A-Za-z])`
+      : label
+    ).join('|'),
+    'gi'
+  );
+
+  for (let i = 0; i < parts.length; i++) {
+    if (parts[i].startsWith('<')) continue;
+    parts[i] = parts[i].replace(pattern, (match) => {
+      const className = colorMap.get(match.toLowerCase()) || colorMap.get(match);
+      if (!className) return match;
+      return `<span class="precipitate--${className}">${match}</span>`;
+    });
   }
-  return html;
+  return parts.join('');
 }
 
 const app = document.getElementById('app');
